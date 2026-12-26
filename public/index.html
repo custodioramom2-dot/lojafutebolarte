@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Futebol Arte</title>
-<meta name="description" content="Chuteiras e acessórios para campo, society e futsal. Pague com Pix ou cartão pelo Mercado Pago.">
+<meta name="description" content="Chuteiras e acessórios para campo, society e futsal. Pague com Pix ou cartão pela InfinitePay.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f3f7f2;--card:#fff;--ink:#10241a;--green:#0f5c36;--hi:#ffcf2e;--line:#cddbd0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -60,7 +60,7 @@ article>div:has(select){margin-top:auto}
 <label>CEP<input name="cep" inputmode="numeric" autocomplete="postal-code" required pattern="\d{5}-?\d{3}" maxlength="9"></label>
 <label>Rua, número, complemento e bairro<input name="endereco" autocomplete="street-address" required maxlength="160"></label>
 <label>Cidade e estado<input name="cidade" required maxlength="80"></label>
-<p class="note">O pagamento é feito na página do Mercado Pago. Usamos estes dados só para entregar o seu pedido.</p>
+<p class="note">O pagamento é feito na página da InfinitePay. Usamos estes dados só para entregar o seu pedido.</p>
 <button class="go" id="pagar">Ir para o pagamento</button>
 </form>
 <p id="msg" role="status"></p>
@@ -131,7 +131,7 @@ if(!f.ok)throw 0;
 location.href=url;
 }catch{msg.textContent="Não foi possível abrir o pagamento. Nada foi cobrado. Tente de novo.";btn.disabled=false}};
 const volta=new URLSearchParams(location.search).get("pagamento");
-const AVISOS={retorno:"Recebemos seu retorno do Mercado Pago. Vamos confirmar o pagamento antes de enviar o pedido.",pendente:"Pagamento pendente. O pedido será enviado depois da confirmação.",falha:"O pagamento não foi concluído. Você pode tentar de novo."};
+const AVISOS={retorno:"Recebemos seu retorno da InfinitePay. Vamos confirmar o pagamento antes de enviar o pedido.",pendente:"Pagamento pendente. O pedido será enviado depois da confirmação.",falha:"O pagamento não foi concluído. Você pode tentar de novo."};
 if(Object.hasOwn(AVISOS,volta)){$("aviso").textContent=AVISOS[volta];$("aviso").hidden=false}
 draw();
 </script>
