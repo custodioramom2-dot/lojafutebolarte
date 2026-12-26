@@ -1,6 +1,6 @@
 // Os preços cobrados saem DESTA lista, nunca do navegador.
 // Ao mudar um preço, mude também em public/index.html.
-const FRETE = 23.58;
+const FRETE = 0;
 const PRODUTOS = [
   ["Chuteira Campo Nike Mercurial Vapor 17 Club", 349.9, ["33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43"]],
   ["Chuteira Campo Nike Tiempo Maestro Club Low", 299.99, ["33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43"]],
@@ -10,7 +10,8 @@ const PRODUTOS = [
   ["Chuteira Futsal Profissional Tênis Salão Quadra Antiderrapante Solado Reforçado Masculino e Feminino", 49.99, ["33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43"]],
   ["Meião Penalty Matis Adulto 39-44", 35.9, ["39-44"]],
   ["Manguito Kanxa Caminhada Ciclismo Vôlei Atividade Física LIGHT", 29.99, ["P/M", "G/GG"]],
-  ["Bolsa Mala Academia Viagem Imagem Impermeável T60 Original Fitness Transversal Casual Masculino Feminino Multineos", 35.9, [""]]
+  ["Bolsa Mala Academia Viagem Imagem Impermeável T60 Original Fitness Transversal Casual Masculino Feminino Multineos", 35.9, [""]],
+  ["Meia Antiderrapante Esportiva MDL 01", 9.99, ["Preta", "Laranja", "Roxa", "Branca", "Vermelha", "Azul-clara", "Azul", "Amarela", "Verde"]]
 ];
 
 export default async (req) => {
@@ -27,7 +28,7 @@ export default async (req) => {
     const p = PRODUTOS[item?.i];
     const tamanho = String(item?.s ?? "");
     if (!Number.isInteger(item?.i) || !p || !p[2].includes(tamanho)) return new Response("Produto inválido", { status: 400 });
-    lista.push({ title: tamanho ? `${p[0]} (tam. ${tamanho})` : p[0], quantity: 1, currency_id: "BRL", unit_price: p[1] });
+    lista.push({ title: tamanho ? `${p[0]} (${item.i === 9 ? "cor" : "tam."} ${tamanho})` : p[0], quantity: 1, currency_id: "BRL", unit_price: p[1] });
   }
   if (FRETE) lista.push({ title: "Frete", quantity: 1, currency_id: "BRL", unit_price: FRETE });
 
